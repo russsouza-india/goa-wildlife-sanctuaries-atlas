@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Goa Wildlife Sanctuaries Atlas | GyaanMap Goa</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5eb;color:#20372d;font:16px system-ui,sans-serif}header{color:#edf3e3;background:radial-gradient(ellipse at 83% 5%,#396c50,transparent 68%),#142e25;padding:38px max(5vw,calc((100vw - 1310px)/2)) 46px}.brand{display:block;color:#e0edaa;font-size:.85rem;font-weight:750;letter-spacing:.2em}h1,h2{font-family:Georgia,serif;line-height:1.08}h1{font-size:clamp(2.35rem,6vw,4.9rem);margin:17px 0 10px;letter-spacing:-.045em}header p{margin:0;color:#e1ebde;max-width:46ch}main,footer{max-width:1310px;margin:auto;padding:25px 24px}a{color:#285c48}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c0781e;outline-offset:2px}.workspace{display:grid;grid-template-columns:minmax(220px,1fr) minmax(350px,1.9fr) minmax(250px,1.15fr);gap:18px;align-items:start}.panel{border:1px solid #d4ddce;background:#fffefa;border-radius:16px;overflow:hidden}.dir,.profile{padding:18px}.dir h2,.profile h2{margin:0 0 12px}.controls{display:grid;gap:8px;margin-bottom:12px}.controls input,.controls select{width:100%;background:#fff;border:1px solid #aebdaf;border-radius:7px;padding:9px}.entry{display:block;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid #dbe3d8;padding:12px 8px}.entry span{display:block;font-size:.83rem;color:#435e50;margin-top:4px}.entry[aria-pressed=true]{background:#e0efdc;border-radius:8px}.maptop{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px}.maptop button{border:1px solid #b4c7b6;background:#edf6e8;border-radius:6px;padding:5px 9px}#map{height:482px;background:#d8e8e1}.pinnote{margin:0;padding:10px 13px;font-size:.84rem}.tag{display:inline-block;padding:5px 9px;border-radius:6px;background:#e1eddf;font-size:.85rem;margin-bottom:12px}.area{font-size:1.8rem;font-family:Georgia,serif;margin:8px 0}.profile p{line-height:1.54}.compare{margin-top:20px;padding:17px;overflow-x:auto}.compare summary{cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid #dce4d8}.learning{margin-top:20px;padding:18px}.learning h2{margin:0}.learning li{padding:4px}footer{font-size:.88rem;border-top:1px solid #d4ddce;line-height:1.65}.mapfailure{padding:22px}.pin{border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #223d32;color:white;background:#316849;display:grid;place-items:center;font-size:13px;font-weight:750}.pin.wetland{background:#12637b}.pin.park{background:#815b25}.pin.active{background:#172920;box-shadow:0 0 0 3px #eecc70}.profile a{display:inline-block;margin:4px 0}.visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}@media(max-width:1080px){.workspace{grid-template-columns:1fr 1.7fr}.profile{grid-column:1/-1}}@media(max-width:650px){main,footer{padding:14px}.workspace{grid-template-columns:1fr}.map-panel{grid-row:1}#map{height:380px}.profile{grid-column:auto}}
+</style></head>
+<body><header><span class="brand">GYAANMAP GOA</span><h1>Goa Wildlife Sanctuaries Atlas</h1><p>Explore six sanctuaries, from the mangroves of Chorão to the forests of the Western Ghats.</p></header>
+<main><div class="workspace">
+<section class="panel dir"><h2>Find a sanctuary</h2><div class="controls"><label class="visually-hidden" for="search">Search by name or taluka</label><input id="search" type="search" placeholder="Search name or taluka"><label class="visually-hidden" for="habitat">Filter by habitat</label><select id="habitat"><option value="">All habitats</option><option value="forest">Western Ghats forest</option><option value="wetland">Estuarine mangroves</option></select></div><div id="list"></div></section>
+<section class="panel map-panel"><div class="maptop"><strong>Explore the map</strong><button id="reset" type="button">Reset view</button></div><div id="map" aria-label="Map of Goa wildlife sanctuaries"><p class="mapfailure">Loading the interactive map. You can also explore the sanctuary list.</p></div><p class="pinnote">Numbered pins locate the six sanctuaries. The brown NP pin marks Mollem National Park. Pins are approximate reference points. See the official plans for boundaries.</p></section>
+<section class="panel profile" id="profile" aria-live="polite" aria-label="Selected sanctuary"></section></div>
+<details class="panel compare"><summary>Compare all six sanctuaries</summary><table><thead><tr><th scope="col">Sanctuary</th><th scope="col">Taluka</th><th scope="col">Area (km²)</th><th scope="col">Habitat</th></tr></thead><tbody id="compare"></tbody></table></details>
+<section class="panel learning"><h2>Explore in class</h2><ol><li>Find the sanctuary along the Mandovi estuary. How does its habitat differ from the inland sanctuaries?</li><li>Use the comparison table to rank the sanctuaries by area. Which two are closest in size?</li><li>Find Bhagwan Mahavir Wildlife Sanctuary and Mollem National Park. Why might nearby protected areas help forest wildlife move through the landscape?</li></ol></section>
+</main><footer>GyaanMap Goa · © Dr. Russell De Souza, Principal, Nirmala Institute of Education, Panaji-Goa. Original atlas content available under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Funding acknowledgement: Goa State Research Foundation (GSRF), Government of Goa.<br>Sources: <a href="https://forest.goa.gov.in/wild-life-management">Goa Forest Department protected-area register and management plans</a> · <a href="https://forest.goa.gov.in/sites/default/files/2022-05/cc_0.pdf#page=6">Forest Department Citizens’ Charter (area figures)</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const gov='https://forest.goa.gov.in/wild-life-management';
+const records=[
+ {id:'mhadei',name:'Mhadei Wildlife Sanctuary',taluka:'Sattari',area:208.48,type:'forest',lat:15.5872,lon:74.19,description:'A protected forest landscape in the Western Ghats near Valpoi. Its hills, streams and forest form part of the upper Mhadei catchment.',prompt:'Trace the Mhadei downstream. Where does the river become known as the Mandovi?'},
+ {id:'salim',name:'Dr. Salim Ali Bird Sanctuary',taluka:'Tiswadi',area:1.78,type:'wetland',lat:15.5146,lon:73.8575,description:'On the western tip of Chorão island, tidal channels wind through mangroves along the Mandovi estuary. The sanctuary is named after the Indian ornithologist Salim Ali.',prompt:'What features help a mangrove tree survive in a place that floods at high tide?'},
+ {id:'bondla',name:'Bondla Wildlife Sanctuary',taluka:'Ponda, Sattari and Dharbandora',area:8,type:'forest',lat:15.4305,lon:74.1079,description:'A small sanctuary in the foothills of the Western Ghats. Wildlife recorded by the Goa Forest Department includes sambar, gaur and the Malabar giant squirrel.',prompt:'How could the tree canopy provide both food and shelter for a giant squirrel?'},
+ {id:'mahavir',name:'Bhagwan Mahavir Wildlife Sanctuary',taluka:'Sanguem and Dharbandora',area:133,type:'forest',lat:15.3776,lon:74.2301,description:'This sanctuary protects forest along Goa’s eastern border. The Forest Department lists the sanctuary at 133 km² and its former core, now Mollem National Park, separately at 107 km².',prompt:'Add the sanctuary and national park areas. Why is it helpful to keep the two areas separate in the table?'},
+ {id:'netravali',name:'Netravali Wildlife Sanctuary',taluka:'Sanguem',area:211.05,type:'forest',lat:15.078,lon:74.237,description:'This south-eastern sanctuary has moist deciduous forest with patches of evergreen and semi-evergreen forest. The Netravali (Neturli) stream, a tributary of the Zuari, rises here.',prompt:'How can protecting a forest upstream help people and wildlife downstream?'},
+ {id:'cotigao',name:'Cotigao Wildlife Sanctuary',taluka:'Canacona',area:85.65,type:'forest',lat:14.976,lon:74.2062,description:'Established in 1968, Cotigao protects woodland along the Goa–Karnataka border. It is the southernmost sanctuary in this atlas.',prompt:'Compare the habitats of Cotigao and Chorão. Where would you expect to find tidal creeks?'},
+ {id:'mollem',name:'Mollem National Park',taluka:'Sanguem and Dharbandora',area:107,type:'park',lat:15.348,lon:74.277,description:'Officially Bhagwan Mahavir National Park, Mollem was declared a national park in 1978. It was formerly the core of Bhagwan Mahavir Wildlife Sanctuary.',prompt:'Locate the park and the neighbouring sanctuary. What questions would you ask about how they are managed?'}
+];
+const habitats={forest:'Western Ghats forest',wetland:'Estuarine mangroves',park:'National park'};
+const search=document.querySelector('#search'), filter=document.querySelector('#habitat'), list=document.querySelector('#list'), profile=document.querySelector('#profile');
+const markers=new Map();
+let selected='mhadei', map;
+const bounds=[[14.88,73.70],[15.71,74.38]];
+const shown=()=>records.filter(r=>(!filter.value||filter.value===r.type)&&[r.name,r.taluka,r.id==='mhadei'?'Madei':''].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
+function updateProfile(){
+ const r=records.find(item=>item.id===selected);
+ profile.innerHTML=r?`<span class="tag">${habitats[r.type]}</span><h2>${r.name}</h2><div>${r.taluka}</div><div class="area">${r.area} km²</div><p>${r.description}</p><p><strong>Think about it</strong><br>${r.prompt}</p><a href="https://www.openstreetmap.org/?mlat=${r.lat}&amp;mlon=${r.lon}#map=13/${r.lat}/${r.lon}">Location on OpenStreetMap</a><br><a href="${gov}">Official profile and management plans</a>`:'<h2>Sanctuary profile</h2><p>Clear the search or change the habitat filter to find a sanctuary.</p>';
+}
+function render(focus=false){
+ const visible=shown();
+ if(!visible.some(r=>r.id===selected)) selected=visible[0]?.id;
+ list.replaceChildren();
+ for(const r of visible){
+  const button=document.createElement('button');
+  button.className='entry';
+  button.type='button';
+  button.dataset.id=r.id;
+  button.setAttribute('aria-pressed',r.id===selected);
+  button.innerHTML=`<strong>${r.name}</strong><span>${r.taluka} · ${r.area} km²</span>`;
+  button.onclick=()=>select(r,true);
+  list.append(button);
+ }
+ if(!visible.length) list.textContent='No matching protected areas.';
+ if(focus) list.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+ if(map) for(const [id,marker] of markers){
+  const visibleOnMap=visible.some(r=>r.id===id);
+  if(visibleOnMap&&!map.hasLayer(marker))marker.addTo(map);
+  if(!visibleOnMap&&map.hasLayer(marker))marker.remove();
+  if(visibleOnMap){
+   marker.getElement()?.classList.toggle('active',id===selected);
+   marker.setZIndexOffset(id===selected?1000:0);
+  }
+ }
+ updateProfile();
+}
+function select(r,focus=false){
+ selected=r.id;
+ render(focus);
+ if(map&&!map.getBounds().contains([r.lat,r.lon]))map.panTo([r.lat,r.lon]);
+}
+document.querySelector('#compare').innerHTML=records.filter(r=>r.type!=='park').map(r=>`<tr><th scope="row">${r.name}</th><td>${r.taluka}</td><td>${r.area}</td><td>${habitats[r.type]}</td></tr>`).join('');
+search.addEventListener('input',()=>render());
+filter.addEventListener('change',()=>render());
+const reset=document.querySelector('#reset');
+reset.onclick=()=>{search.value='';filter.value='';selected='mhadei';if(map){map.closePopup();map.fitBounds(bounds);}render();};
+if(window.L){
+ document.querySelector('#map').replaceChildren();
+ map=L.map('map',{scrollWheelZoom:false}).fitBounds(bounds);
+ const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+ tiles.once('tileerror',()=>{document.querySelector('.pinnote').append(' If the basemap is unavailable, the pins and sanctuary profiles can still be used.');});
+ records.forEach((r,i)=>{
+  const icon=L.divIcon({className:'pin '+r.type,html:r.type==='park'?'NP':String(i+1),iconSize:[30,30],iconAnchor:[15,15]});
+  markers.set(r.id,L.marker([r.lat,r.lon],{icon,title:r.name}).bindTooltip(r.name,{direction:'top',offset:[0,-14]}).on('click',()=>select(r)));
+ });
+}else document.querySelector('.mapfailure').textContent='The map service is unavailable. Use the sanctuary list and the location links in each profile.';
+render();
+</script></body></html>
